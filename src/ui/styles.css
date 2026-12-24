@@ -8,3 +8,5 @@
 .victoryStats{display:flex;gap:clamp(14px,4vw,32px);margin:8px 0 24px;text-align:center}.victoryStats span{display:flex;flex-direction:column;gap:5px}.victoryStats b{font-size:22px;color:#f3efe7;font-variant-numeric:tabular-nums}.victoryStats small{font-size:8px;letter-spacing:1px;color:#9ca6b8}@media(max-width:420px){.victoryStats{gap:14px}.victoryStats b{font-size:18px}.victoryStats small{font-size:7px}}
 
 .fileError{color:#ffb4a8;font-size:13px;margin:8px 0;text-align:center}
+
+@media(max-width:560px){.board canvas{width:600px;max-width:none}.board{overflow:auto;touch-action:pan-x pan-y}}
