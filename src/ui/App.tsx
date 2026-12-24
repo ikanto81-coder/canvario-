@@ -1,12 +1,12 @@
 import{useEffect,useMemo,useRef,useState}from'react';import{PuzzleEngine}from'../engine/engine';import{containsPiece,tracePiece}from'../engine/geometry';import type{Piece,PlacementMode}from'../engine/types';
 const levels=[['Kolay',2,3],['Normal',3,4],['Orta',4,5],['Zor',5,6],['İleri',6,7],['Uzman',7,8]]as const;
-const BOARD_W=600,BOARD_H=408,CANVAS_W=850;
+const BOARD_W=600,BOARD_H=408,CANVAS_W=600;
 type Drag={id:string;px:number;py:number};
 export default function App(){
  const[file,setFile]=useState(''),[level,setLevel]=useState(1),[mode,setMode]=useState<PlacementMode>('auto'),[playing,setPlaying]=useState(false),[revision,setRevision]=useState(0),[win,setWin]=useState(false),[showSettings,setShowSettings]=useState(false);
  const canvas=useRef<HTMLCanvasElement>(null),engine=useRef<PuzzleEngine|null>(null),drag=useRef<Drag|null>(null),bitmap=useRef<HTMLCanvasElement|null>(null);
  const [name,rows,cols]=levels[level],count=rows*cols;
- const trayCols=useMemo(()=>cols>=7?6:cols>=5?4:3,[cols]);
+ const trayCols=useMemo(()=>Math.max(2,Math.min(6,Math.floor(CANVAS_W/(BOARD_W/cols+18)))),[cols]);
  const cellW=CANVAS_W/trayCols,cellH=Math.max(82,Math.ceil(BOARD_H/rows)+22),trayRows=Math.ceil(count/trayCols),canvasH=BOARD_H+trayRows*cellH+18;
  const render=()=>{const c=canvas.current,e=engine.current,source=bitmap.current;if(!c||!e||!source)return;const ctx=c.getContext('2d');if(!ctx)return;ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#121724';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#1a2130';ctx.fillRect(0,0,BOARD_W,BOARD_H);ctx.fillStyle='#202838';ctx.fillRect(0,BOARD_H+8,CANVAS_W,canvasH-BOARD_H-8);
  ctx.save();e.state.pieces.filter(p=>!p.locked).forEach(p=>{ctx.save();ctx.translate(p.targetX,p.targetY);tracePiece(ctx,p);ctx.clip();ctx.globalAlpha=.18;ctx.drawImage(source,-p.targetX,-p.targetY,BOARD_W,BOARD_H);ctx.restore();ctx.save();ctx.translate(p.targetX,p.targetY);tracePiece(ctx,p);ctx.globalAlpha=.26;ctx.strokeStyle='#d7c49f';ctx.lineWidth=1.3;ctx.stroke();ctx.restore();});ctx.restore();
