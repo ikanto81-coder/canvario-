@@ -9,7 +9,7 @@ export class PuzzleEngine{
  moveGroup(id:string,x:number,y:number){const p=this.get(id);if(p.locked&&this.groupSize(id)===1)return false;const dx=x-p.x,dy=y-p.y;for(const key of this.groupIds(id)){const q=this.get(key);q.x+=dx;q.y+=dy;q.locked=false;}return true;}
  private onBoard(p:Piece){return p.x>=-p.width*.08&&p.y>=-p.height*.08&&p.x+p.width<=this.state.width+p.width*.08&&p.y+p.height<=this.state.height+p.height*.08;}
  private distance(p:Piece){return Math.hypot(p.x-p.targetX,p.y-p.targetY);}
- private aligned(p:Piece){const threshold=this.state.mode==='manual'?Math.min(p.width,p.height)*.055:this.state.tolerance;return this.distance(p)<=threshold;}
+ private aligned(p:Piece){const threshold=this.state.mode==='manual'?Math.min(p.width,p.height)*.015:this.state.tolerance;return this.distance(p)<=threshold;}
  tryPlace(id:string){const p=this.get(id);if(this.state.mode==='free'||!this.aligned(p)||!this.onBoard(p))return false;const dx=p.targetX-p.x,dy=p.targetY-p.y;for(const key of this.groupIds(id)){const q=this.get(key);q.x+=dx;q.y+=dy;}this.get(id).locked=true;return true;}
  tryMerge(id:string){const a=this.get(id);if(!this.onBoard(a)||this.distance(a)>.75)return[];const merged:string[]=[];for(const nid of a.neighbors){const b=this.get(nid);if(!this.onBoard(b)||this.distance(b)>.75)continue;const expectedX=a.targetX-b.targetX,expectedY=a.targetY-b.targetY,actualX=a.x-b.x,actualY=a.y-b.y,eps=.8;if(Math.abs(actualX-expectedX)>eps||Math.abs(actualY-expectedY)>eps)continue;const old=b.groupId,root=a.groupId;if(old===root)continue;this.state.pieces.forEach(p=>{if(p.groupId===old)p.groupId=root;});merged.push(nid);}return merged;}
  get progress(){return this.state.pieces.filter(p=>this.distance(p)<1).length;}
