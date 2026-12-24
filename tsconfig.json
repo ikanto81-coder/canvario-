@@ -1,16 +1,24 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "strict": true,
-    "declaration": true,
     "skipLibCheck": true,
-    "noUncheckedIndexedAccess": true,
-    "outDir": "dist"
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true
   },
   "include": [
-    "src/**/*.ts",
-    "tests/**/*.ts"
+    "src",
+    "vite.config.ts"
   ]
 }
